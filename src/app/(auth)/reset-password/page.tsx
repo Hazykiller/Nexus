@@ -64,9 +64,7 @@ function ResetPasswordForm() {
         </div>
         <h2 className="text-xl font-bold text-white">Invalid Reset Link</h2>
         <p className="text-slate-400 text-sm">This link is missing required parameters. Please request a new reset link.</p>
-        <Button asChild className="rounded-xl bg-indigo-600 hover:bg-indigo-500">
-          <Link href="/forgot-password">Request New Link</Link>
-        </Button>
+        <Link className="inline-block rounded-xl bg-indigo-600 px-4 py-2 hover:bg-indigo-500" href="/forgot-password">Request New Link</Link>
       </div>
     );
   }

@@ -17,13 +17,7 @@ const nextConfig = {
     ],
   },
   serverExternalPackages: ['neo4j-driver'],
-  typescript: {
-    // !! WARN !!
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    // !! WARN !!
-    ignoreBuildErrors: true,
-  },
+
 };
 
 export default nextConfig;
