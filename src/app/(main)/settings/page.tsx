@@ -5,6 +5,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
+import { assertAccountDeleted } from '@/lib/accountDeletion';
 import { useAuth } from '@/hooks/useAuth';
 import { useTheme } from 'next-themes';
 import { signOut } from 'next-auth/react';
@@ -65,7 +66,7 @@ export default function SettingsPage() {
     if (!user) return;
     if (!confirm('Are you sure? This action cannot be undone.')) return;
     try {
-      await fetch(`/api/users/${user.id}`, { method: 'DELETE' });
+      await assertAccountDeleted(await fetch(`/api/users/${user.id}`, { method: 'DELETE' }));
       toast.success('Account deleted');
       signOut({ callbackUrl: '/' });
     } catch { toast.error('Failed to delete account'); }
