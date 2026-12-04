@@ -1,47 +1,27 @@
-# Vertex — Premium Airtight Social Network
+# Vertex
 
-Vertex is a production-ready, highly secure social network built with **Next.js**, **Neo4j**, and **Pusher**. Designed with a privacy-first philosophy, it features military-grade encryption and a "real-life" collaborative algorithmic feed.
+A Next.js application for profiles, feeds, groups and messaging. Route handlers use Cypher to read and update a Neo4j graph.
 
-## 💎 Core Features
+## Local verification and account recovery
 
-### 🛡️ Airtight Security Architecture
-- **At-Rest Encryption**: Sensitive user metadata (Emails, Login info) is cryptographically secured before database persistence.
-- **Session Fingerprinting**: Sessions are bound to **IP/Device User-Agents** to neutralize session hijacking.
-- **Global Middleware Guard**: Every mutation is intercepted and blocked for unverified or unauthenticated users.
-- **Argon2/BCrypt Hashing**: Standard-setting hashing for all authentication credentials.
+Use Node 24. Run `npm ci`, `node --test tests/*.test.mjs`, `npx tsc --noEmit` and `npm run build`. Run `npm run dev` for the local interface. Neo4j and authentication configuration are needed for account-backed operations. The retired database reset route returns HTTP 410.
 
-### 🔐 Multi-Layer Privacy
-- **E2EE Messaging**: Full End-to-End Encryption for personal DMs and Group chats (including shared pictures and posts).
-- **Public/Private Profiles**: Granular visibility controls for user profiles and content.
-- **Close Friends Tier**: Post visibility limited to exclusive "Close Friend" circles.
+Password recovery requires SMTP_URL, MAIL_FROM, NEXTAUTH_SECRET and an HTTPS NEXTAUTH_URL. A verified account receives a time-limited link by email. Check delivery in a staging mailbox before enabling recovery. Admin login requires explicit server-side configuration. Audit the separate registration and OTP flow before public deployment.
 
-### 🧠 Collaborative Algorithmic Feed
-- **"Real-Life" Discovery**: Explore feed recommends content based on Shared Interests and Network Proximity (Friends of Friends).
-- **Trending Intelligence**: Automatic fallback to global trending posts for new users.
+## Source layout
 
-## 🚀 Quick Start
+- `src/app` contains pages and API routes.
+- `src/components` contains React views and shared controls.
+- `src/lib` contains database clients, authentication and service integrations.
+- `scripts` contains operator utilities. Inspect seed and maintenance scripts before running them against a database.
 
-### 1. Prerequisites
-- **Neo4j AuraDB** (or a local Neo4j instance)
-- **Cloudinary** (for secure media storage)
-- **Pusher** (for real-time messaging)
+## Implementation flow
 
-### 2. Environment Variables
-Rename `.env.example` to `.env` and fill in your airtight credentials.
-
-### 3. Install & Run
-```bash
-npm install
-npm run dev
+```mermaid
+flowchart TD
+    U["Browser"] --> H["Next.js route handlers"]
+    H --> G["Neo4j graph"]
+    H --> M["Configured recovery mailbox"]
+    U --> A["Authenticator verification"]
+    A --> G
 ```
-
----
-
-## 🏗️ Architecture & Stack
-- **Frontend**: Next.js 15 (App Router), Tailwind CSS, Lucide Icons.
-- **Backend**: Next.js API Routes, Neo4j (Cypher Query Language).
-- **Security**: AES-256-GCM, Web Crypto API.
-- **Infrastructure**: Vercel (Deployment), Cloudinary (Media).
-
----
-**Vertex — Connect with Airtight Integrity.**
